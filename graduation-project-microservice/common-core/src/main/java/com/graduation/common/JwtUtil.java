@@ -9,11 +9,14 @@ import java.util.Date;
 
 public class JwtUtil {
 
-    // 密钥：优先读环境变量 JWT_SECRET，其次读启动参数 -Djwt.secret；
-    // 都没有时随机生成一个（重启后旧 Token 失效），避免源码中出现固定密钥。
+    // 密钥：优先读环境变量 JWT_SECRET，其次读启动参数 -Djwt.secret，都没有则用开发默认值。
+    // 注意：所有服务必须使用同一把密钥，否则网关无法校验其他服务签发的 Token。
     private static final String SECRET = resolveSecret();
     // 过期时间 1 天
     private static final long EXPIRE = 86400 * 1000L;
+
+    /** 开发默认值（非生产密钥，生产请用 JWT_SECRET 覆盖；各服务必须一致） */
+    private static final String DEV_DEFAULT_SECRET = "dev-only-please-override-JWT_SECRET-32chars";
 
     /** 至少 32 位才认为可用 */
     private static String resolveSecret() {
@@ -25,19 +28,9 @@ public class JwtUtil {
         if (fromProp != null && fromProp.trim().length() >= 32) {
             return fromProp.trim();
         }
-        System.err.println("[JWT] 未配置 JWT_SECRET（至少 32 位），已生成临时密钥；"
-                + "重启后旧 Token 会失效，生产环境请通过环境变量注入。");
-        return randomSecret();
-    }
-
-    private static String randomSecret() {
-        byte[] bytes = new byte[32];
-        new java.security.SecureRandom().nextBytes(bytes);
-        StringBuilder sb = new StringBuilder(64);
-        for (byte b : bytes) {
-            sb.append(String.format("%02x", b));
-        }
-        return sb.toString();
+        System.err.println("[JWT] 未配置 JWT_SECRET，使用开发默认密钥；"
+                + "生产环境请通过环境变量注入同一把密钥（所有服务必须一致）。");
+        return DEV_DEFAULT_SECRET;
     }
 
     /**
