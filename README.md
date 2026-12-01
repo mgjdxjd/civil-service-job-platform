@@ -1,5 +1,7 @@
 # 公考岗位智能推荐平台
 
+[![CI](https://github.com/mgjdxjd/civil-service-job-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/mgjdxjd/civil-service-job-platform/actions/workflows/ci.yml)
+
 一个面向公考/事业单位考生的岗位检索与智能推荐系统：岗位库检索与对比、7 因素加权匹配推荐、上岸率与竞争度分析、AI 报考顾问，配套前后台两套界面。
 
 - **后端**：Spring Boot 2.7.9 + Spring Cloud Alibaba（Nacos）微服务，5 个模块、**135 个 REST 接口 / 19 个控制器**
@@ -126,14 +128,34 @@ AI 能力需要在 `ai_config` 表里填一行配置（`api_key` 填自己的 De
 
 ### 3. 启动（顺序：Nacos → 业务服务 → 网关）
 
+**方式一：IDEA（推荐）**
+
+分别运行四个主类，注意先起后两个依赖的服务：
+
+| 顺序 | 主类 | 端口 |
+|---|---|---|
+| 1 | `Nacos`（`startup.cmd -m standalone`） | 8848 |
+| 2 | `UserServiceApplication` | 8081 |
+| 3 | `ExamServiceApplication` | 8082 |
+| 4 | `AiServiceApplication` | 8083 |
+| 5 | `GatewayServiceApplication` | 8080 |
+
+**方式二：命令行**
+
 ```bash
 cd graduation-project-microservice
-mvn -Dmaven.test.skip=true clean package
-java -jar user-service/target/user-service-1.0-SNAPSHOT.jar      # :8081
-java -jar exam-service/target/exam-service-1.0-SNAPSHOT.jar      # :8082
-java -jar ai-service/target/ai-service-1.0-SNAPSHOT.jar          # :8083
-java -jar gateway-service/target/gateway-service-1.0-SNAPSHOT.jar # :8080
+mvn -Dmaven.test.skip=true clean install          # 首次构建需要联网下载依赖
+
+# 每个服务开一个终端（-pl 指定模块，-am 连带构建 common-core）
+mvn -pl user-service    -am spring-boot:run       # :8081
+mvn -pl exam-service    -am spring-boot:run       # :8082
+mvn -pl ai-service      -am spring-boot:run       # :8083
+mvn -pl gateway-service -am spring-boot:run       # :8080
 ```
+
+> 说明：当前 `pom.xml` 里只声明了 `spring-boot-maven-plugin` 的版本，没有绑定 `repackage`，
+> 所以 `mvn package` 产出的是普通 jar，**不能用 `java -jar` 直接启动**（会报 `no main manifest attribute`）。
+> 需要可执行 jar 的话，在四个服务模块的 `<build><plugins>` 里加上 repackage 执行即可。
 
 ### 4. 前端
 
