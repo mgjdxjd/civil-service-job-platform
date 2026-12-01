@@ -387,11 +387,10 @@ ${postsInfo}
 用中文输出，使用清晰的标题和分点，不要使用markdown格式和特殊符号。`
 
     // 调用DeepSeek API
-    const response = await fetch('https://api.deepseek.com/v1/chat/completions', {
+    const response = await fetch('/api/ai/proxy/chat', {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${import.meta.env.VITE_DEEPSEEK_API_KEY || ''}`
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify({
         model: 'deepseek-chat',
@@ -475,8 +474,8 @@ const generateAiAnalysis = async () => {
 工作经验：${post.workYear}`).join('\n')
 
     // DeepSeek API 配置
-    const deepseekApiKey = import.meta.env.VITE_DEEPSEEK_API_KEY || ''
-    const deepseekUrl = 'https://api.deepseek.com/v1/chat/completions'
+    // 走服务端代理，前端不持有密钥
+    const deepseekUrl = '/api/ai/proxy/chat'
 
     // 构建提示词
     const prompt = `请帮我分析以下公务员岗位的对比：
@@ -495,8 +494,7 @@ ${postsInfo}
     const response = await fetch(deepseekUrl, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${deepseekApiKey}`
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify({
         model: 'deepseek-chat',

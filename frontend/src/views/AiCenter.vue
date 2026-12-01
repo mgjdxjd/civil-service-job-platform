@@ -154,10 +154,8 @@
 
 <script setup>
 import { reactive, ref, markRaw } from 'vue'
-// 演示期前端直连 DeepSeek；密钥不入库，从本地 .env.local 的 VITE_DEEPSEEK_API_KEY 注入
-// 正式项目应改为调用后端 /api/ai/* 代理接口（见 README Roadmap）
-const deepseekApiKey = import.meta.env.VITE_DEEPSEEK_API_KEY || ''
-const deepseekUrl = 'https://api.deepseek.com/v1/chat/completions'
+// 统一走后端 AI 代理（网关 /api/ai/proxy/chat），密钥只存在于服务端 ai_config 表
+const deepseekUrl = '/api/ai/proxy/chat'
 
 // 调用DeepSeek API
 const callDeepSeekApi = async (prompt, systemPrompt = '') => {
@@ -171,8 +169,7 @@ const callDeepSeekApi = async (prompt, systemPrompt = '') => {
     const response = await fetch(deepseekUrl, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${deepseekApiKey}`
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify({
         model: 'deepseek-chat',

@@ -141,15 +141,14 @@ const generateAiAdvice = async () => {
 用中文输出，简洁明了。`
 
   // DeepSeek API 配置
-  const deepseekApiKey = import.meta.env.VITE_DEEPSEEK_API_KEY || ''
-  const deepseekUrl = 'https://api.deepseek.com/v1/chat/completions'
+  // 走服务端代理，前端不持有密钥
+  const deepseekUrl = '/api/ai/proxy/chat'
 
   try {
     const response = await fetch(deepseekUrl, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${deepseekApiKey}`
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify({
         model: 'deepseek-chat',
@@ -219,11 +218,10 @@ const generateFocusAdvice = async () => {
 请给出详细的提升方法和学习计划。用中文输出。`
 
   try {
-    const response = await fetch('https://api.deepseek.com/v1/chat/completions', {
+    const response = await fetch('/api/ai/proxy/chat', {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${import.meta.env.VITE_DEEPSEEK_API_KEY || ''}`
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify({
         model: 'deepseek-chat',
@@ -263,11 +261,10 @@ const generateResourceAdvice = async () => {
 用中文输出，简洁明了。`
 
   try {
-    const response = await fetch('https://api.deepseek.com/v1/chat/completions', {
+    const response = await fetch('/api/ai/proxy/chat', {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${import.meta.env.VITE_DEEPSEEK_API_KEY || ''}`
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify({
         model: 'deepseek-chat',

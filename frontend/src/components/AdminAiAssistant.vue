@@ -102,10 +102,8 @@ import { ref, reactive, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { ElMessage } from 'element-plus'
 import { ChatDotSquare, User, ChatDotRound, Loading, Promotion, Close, FullScreen } from '@element-plus/icons-vue'
 
-// DeepSeek API配置
-// 密钥从本地 .env.local 的 VITE_DEEPSEEK_API_KEY 注入，源码中不出现
-const deepseekApiKey = import.meta.env.VITE_DEEPSEEK_API_KEY || ''
-const deepseekUrl = 'https://api.deepseek.com/v1/chat/completions'
+// 统一走后端 AI 代理（网关 /api/ai/proxy/chat），密钥只存在于服务端 ai_config 表
+const deepseekUrl = '/api/ai/proxy/chat'
 
 // 状态管理
 const isOpen = ref(false)
@@ -335,8 +333,7 @@ const callAI = async (prompt) => {
     const response = await fetch(deepseekUrl, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${deepseekApiKey}`
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify({
         model: 'deepseek-chat',

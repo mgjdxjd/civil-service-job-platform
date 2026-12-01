@@ -1,5 +1,7 @@
 server:
   port: 8083
+  servlet:
+    context-path: /ai   # 网关 /api/ai/** 剥掉 /api 后是 /ai/**，这里必须对齐
 
 spring:
   application:
