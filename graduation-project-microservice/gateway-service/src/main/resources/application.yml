@@ -1,0 +1,99 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+    gateway:
+      routes:
+        # 不带 /api 前缀的路由（兼容前端直接请求）
+        - id: user-service-direct
+          uri: lb://user-service
+          predicates:
+            - Path=/user/**
+        - id: exam-service-direct
+          uri: lb://exam-service
+          predicates:
+            - Path=/exam/**
+        - id: ai-service-direct
+          uri: lb://ai-service
+          predicates:
+            - Path=/ai/**
+        # 上传文件路由（允许匿名访问）
+        - id: exam-uploads
+          uri: lb://exam-service
+          predicates:
+            - Path=/uploads/**
+        # 带 /api 前缀的路由（标准格式）
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/user/**
+          filters:
+            - StripPrefix=1
+        - id: exam-service
+          uri: lb://exam-service
+          predicates:
+            - Path=/api/exam/**
+          filters:
+            - StripPrefix=1
+        - id: ai-service
+          uri: lb://ai-service
+          predicates:
+            - Path=/api/ai/**
+          filters:
+            - StripPrefix=1
+        # ✅ 新增：公告管理路由（用户端）
+        - id: notice-service
+          uri: lb://exam-service
+          predicates:
+            - Path=/api/notice/**
+          filters:
+            - RewritePath=/api/notice/(?<segment>.*), /exam/notice/${segment}
+        # ✅ 新增：管理员接口路由
+        - id: admin-user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/admin/user/**
+          filters:
+            - StripPrefix=1
+        # ✅ 新增：管理员系统管理接口路由
+        - id: admin-system-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/admin/system/**
+          filters:
+            - StripPrefix=1
+        - id: admin-exam-service
+          uri: lb://exam-service
+          predicates:
+            - Path=/api/admin/exam/**
+          filters:
+            - StripPrefix=1
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:5173"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+            maxAge: 3600
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
