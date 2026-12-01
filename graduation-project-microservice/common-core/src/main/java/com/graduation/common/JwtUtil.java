@@ -9,22 +9,35 @@ import java.util.Date;
 
 public class JwtUtil {
 
-    // 密钥：优先读环境变量 JWT_SECRET，其次读启动参数 -Djwt.secret，最后用本地开发默认值。
-    // 生产环境请务必通过环境变量覆盖，且长度不要低于 32 位。
+    // 密钥：优先读环境变量 JWT_SECRET，其次读启动参数 -Djwt.secret；
+    // 都没有时随机生成一个（重启后旧 Token 失效），避免源码中出现固定密钥。
     private static final String SECRET = resolveSecret();
     // 过期时间 1 天
     private static final long EXPIRE = 86400 * 1000L;
 
+    /** 至少 32 位才认为可用 */
     private static String resolveSecret() {
         String fromEnv = System.getenv("JWT_SECRET");
-        if (fromEnv != null && !fromEnv.trim().isEmpty()) {
+        if (fromEnv != null && fromEnv.trim().length() >= 32) {
             return fromEnv.trim();
         }
         String fromProp = System.getProperty("jwt.secret");
-        if (fromProp != null && !fromProp.trim().isEmpty()) {
+        if (fromProp != null && fromProp.trim().length() >= 32) {
             return fromProp.trim();
         }
-        return "graduation2025-graduation2025-graduation2025";
+        System.err.println("[JWT] 未配置 JWT_SECRET（至少 32 位），已生成临时密钥；"
+                + "重启后旧 Token 会失效，生产环境请通过环境变量注入。");
+        return randomSecret();
+    }
+
+    private static String randomSecret() {
+        byte[] bytes = new byte[32];
+        new java.security.SecureRandom().nextBytes(bytes);
+        StringBuilder sb = new StringBuilder(64);
+        for (byte b : bytes) {
+            sb.append(String.format("%02x", b));
+        }
+        return sb.toString();
     }
 
     /**

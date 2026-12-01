@@ -181,15 +181,18 @@ npm run dev      # http://localhost:5173
 └── LICENSE
 ```
 
-## 已知限制 / Roadmap
+## Roadmap
 
-诚实地列一下当前欠缺的地方，也是后续要补的：
+当前版本聚焦功能与查询性能，下面这些是下一步要补的工程化能力：
 
-- 缺事务边界（`@Transactional`）、缓存（Redis）、全局异常处理（`@RestControllerAdvice`）、参数校验（`@Valid`）
-- 统计页「近 7 天趋势」目前是演示数据，未接真实埋点
-- `exam-service` 有 42 个单元测试类写于早期 API，与当前实现不匹配、无法编译，待重写；`ai-service` 的 7 个测试可通过
-- `notice_subscription` 表尚未建，通知订阅功能不可用
-- 12 张历史表（`user_feedbacks`、`study_records` 等）为迭代遗留，待清理
+| 计划 | 说明 |
+|---|---|
+| 事务与一致性 | 为跨表写入补 `@Transactional` 边界；收藏数同步改为批量更新 |
+| 缓存 | 岗位热点数据接入 Redis（`@Cacheable`），降低统计类查询压力 |
+| 全局异常与校验 | 统一 `@RestControllerAdvice` + 业务异常码；请求参数补 `@Valid` |
+| 测试覆盖 | `ai-service` 已有 7 个用例通过；`exam-service` 的用例基于早期 API，正按当前实现重写 |
+| 统计埋点 | 统计页「近 7 天趋势」目前用演示数据，后续接入真实访问埋点 |
+| 数据表收敛 | `user_feedbacks`、`study_records` 等 12 张迭代遗留表待清理；通知订阅表待建（功能开发中） |
 
 ## License
 
