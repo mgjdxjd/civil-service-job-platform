@@ -390,7 +390,8 @@ ${postsInfo}
     const response = await fetch('/api/ai/proxy/chat', {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${localStorage.getItem('token') || ''}`
       },
       body: JSON.stringify({
         model: 'deepseek-chat',
@@ -494,7 +495,8 @@ ${postsInfo}
     const response = await fetch(deepseekUrl, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${localStorage.getItem('token') || ''}`
       },
       body: JSON.stringify({
         model: 'deepseek-chat',
