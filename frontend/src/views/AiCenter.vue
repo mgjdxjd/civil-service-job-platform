@@ -154,8 +154,9 @@
 
 <script setup>
 import { reactive, ref, markRaw } from 'vue'
-// 使用DeepSeek API进行AI对话
-const deepseekApiKey = 'REDACTED_API_KEY'
+// 演示期前端直连 DeepSeek；密钥不入库，从本地 .env.local 的 VITE_DEEPSEEK_API_KEY 注入
+// 正式项目应改为调用后端 /api/ai/* 代理接口（见 README Roadmap）
+const deepseekApiKey = import.meta.env.VITE_DEEPSEEK_API_KEY || ''
 const deepseekUrl = 'https://api.deepseek.com/v1/chat/completions'
 
 // 调用DeepSeek API

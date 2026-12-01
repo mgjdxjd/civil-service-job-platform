@@ -103,7 +103,8 @@ import { ElMessage } from 'element-plus'
 import { ChatDotSquare, User, ChatDotRound, Loading, Promotion, Close, FullScreen } from '@element-plus/icons-vue'
 
 // DeepSeek API配置
-const deepseekApiKey = 'REDACTED_API_KEY'
+// 密钥从本地 .env.local 的 VITE_DEEPSEEK_API_KEY 注入，源码中不出现
+const deepseekApiKey = import.meta.env.VITE_DEEPSEEK_API_KEY || ''
 const deepseekUrl = 'https://api.deepseek.com/v1/chat/completions'
 
 // 状态管理

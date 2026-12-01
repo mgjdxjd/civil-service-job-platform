@@ -141,7 +141,7 @@ const generateAiAdvice = async () => {
 用中文输出，简洁明了。`
 
   // DeepSeek API 配置
-  const deepseekApiKey = 'REDACTED_API_KEY'
+  const deepseekApiKey = import.meta.env.VITE_DEEPSEEK_API_KEY || ''
   const deepseekUrl = 'https://api.deepseek.com/v1/chat/completions'
 
   try {
@@ -223,7 +223,7 @@ const generateFocusAdvice = async () => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': 'Bearer REDACTED_API_KEY'
+        'Authorization': `Bearer ${import.meta.env.VITE_DEEPSEEK_API_KEY || ''}`
       },
       body: JSON.stringify({
         model: 'deepseek-chat',
@@ -267,7 +267,7 @@ const generateResourceAdvice = async () => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': 'Bearer REDACTED_API_KEY'
+        'Authorization': `Bearer ${import.meta.env.VITE_DEEPSEEK_API_KEY || ''}`
       },
       body: JSON.stringify({
         model: 'deepseek-chat',

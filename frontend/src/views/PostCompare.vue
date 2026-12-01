@@ -391,7 +391,7 @@ ${postsInfo}
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': 'Bearer REDACTED_API_KEY'
+        'Authorization': `Bearer ${import.meta.env.VITE_DEEPSEEK_API_KEY || ''}`
       },
       body: JSON.stringify({
         model: 'deepseek-chat',
@@ -475,7 +475,7 @@ const generateAiAnalysis = async () => {
 工作经验：${post.workYear}`).join('\n')
 
     // DeepSeek API 配置
-    const deepseekApiKey = 'REDACTED_API_KEY'
+    const deepseekApiKey = import.meta.env.VITE_DEEPSEEK_API_KEY || ''
     const deepseekUrl = 'https://api.deepseek.com/v1/chat/completions'
 
     // 构建提示词
