@@ -9,6 +9,14 @@
 
 > 本项目为本科毕业设计，独立完成。仓库内不含任何真实用户数据与密钥。
 
+## 界面预览
+
+| 用户首页（岗位数 / 注册用户 / 平均上岸率） | AI 报考助手（DeepSeek 对话） |
+|---|---|
+| ![首页](docs/screenshots/home.png) | ![AI 助手](docs/screenshots/ai-center.png) |
+| **岗位对比（多岗横向 + AI 分析）** | **后台数据看板（ECharts）** |
+| ![岗位对比](docs/screenshots/post-compare.png) | ![后台看板](docs/screenshots/admin-dashboard.png) |
+
 ---
 
 ## 功能特性
